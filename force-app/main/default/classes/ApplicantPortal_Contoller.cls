@@ -110,6 +110,8 @@ public without sharing class ApplicantPortal_Contoller {
                     wrap.proposalStage = apa.Proposals__r.Proposal_Stages__c;
                     secondStage = apa.Proposals__r.Stage__c=='2nd Stage' ?'true':'false';
                     proposalStage= apa.Proposals__r.Proposal_Stages__c;
+                    System.debug('************** proposalStage = ' + apa.Proposals__r.Proposal_Stages__c);
+
                     wrap.stage = apa.Proposals__r.Stage__c;
                     proposalWrapperList.add(wrap);
                 }
@@ -931,12 +933,12 @@ public static List<YealyCall__c> getActiveCampaignIf(String yearlyCallId) {
     
     //************************************** Project Details in Wiser **********************************************************
     @RemoteAction
-    public static Application_Proposal__c getApplicantDetailsWiser(String applicantHashCode){
-        return Proposal_Controller.getApplicantDetailsWiser(applicantHashCode);
+    public static Application_Proposal__c getApplicantDetailsWiser(String applicantHashCode,String proposalId){
+        return Proposal_Controller.getApplicantDetailsWiser(applicantHashCode, proposalId);
     }
     
     @RemoteAction
-    public static String insertApplicationWiser(Application_Proposal__c applicantDetails,  String conId, String recordType){
+    public static Proposal_Controller.insertApplicationWrapper insertApplicationWiser(Application_Proposal__c applicantDetails,  String conId, String recordType){
         return Proposal_Controller.insertApplicationWiser(applicantDetails, conId, recordType);
     }
     @RemoteAction

@@ -18,6 +18,9 @@
     <div ng-controller="projectCtrl">
 
         <body>
+            <script>
+                var proposalStage = '{!JSENCODE(proposalStage)}';
+            </script>
 
             <div class="container mt-5">
                 <div class="row mx-5">

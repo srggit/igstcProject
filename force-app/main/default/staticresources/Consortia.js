@@ -228,6 +228,15 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
             { buffer: true, escape: true, timeout: 120000 }
         );
     }
+<<<<<<< HEAD
+=======
+
+
+
+
+
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     // $scope.checkEmail = function(email,contId){
     //     debugger;
     //     $scope.emailCheck = false;
@@ -456,6 +465,10 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
     //     $("#acedmiaDetails"+index+"").hide();
     //     $("#basicDetailsId"+index+"").show();
     // }
+<<<<<<< HEAD
+=======
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.industryAcademiaCoordinator = function (industryType, index) {
         //$scope.arrySaveStatus[index].status=false;
         debugger
@@ -465,9 +478,53 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
         } else {
             $scope.CoordinatorDetails[index].Industry__c = true;
             $scope.CoordinatorDetails[index].Academia__c = false;
+<<<<<<< HEAD
         }
         $scope.$apply();
     }
+=======
+
+        }
+        $scope.$apply();
+    }
+
+    /*
+     $scope.industryAcademiaCoordinator = function (industryType, index) {
+         debugger;
+ 
+         var coordinator = $scope.CoordinatorDetails[index];
+ 
+         if (industryType === "academia") {
+ 
+             coordinator.Industry__c = false;
+             coordinator.Academia__c = true;
+ 
+             //CLEAR ALL CHAR LIMIT ERRORS (Account level)
+             if (coordinator._charLimitMap) {
+                 delete coordinator._charLimitMap;
+             }
+ 
+             //CLEAR CONTACT LEVEL ERRORS
+             if (coordinator.Contacts && coordinator.Contacts.length > 0) {
+                 coordinator.Contacts.forEach(function (con) {
+                     if (con._charLimitMap) {
+                         delete con._charLimitMap;
+                     }
+                 });
+             }
+         } else {
+             coordinator.Industry__c = true;
+             coordinator.Academia__c = false;
+         }
+ 
+         //Ensure digest (safe even if already in cycle)
+         if (!$scope.$$phase) {
+             $scope.$apply();
+         }
+     };
+     */
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.industryAcademia = function (industryType, index) {
         $scope.arrySaveStatus[index].status = false;
         debugger
@@ -481,6 +538,48 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
         $scope.$apply();
     }
 
+<<<<<<< HEAD
+=======
+    // $scope.industryAcademia = function (industryType, index) {
+    //     debugger;
+
+    //     $scope.arrySaveStatus[index].status = false;
+
+    //     var acc = $scope.allCoordinatorDetails[index];
+
+    //     if (industryType === "academia") {
+
+    //         acc.Industry__c = false;
+    //         acc.Academia__c = true;
+
+    //         //CLEAR ACCOUNT LEVEL ERRORS
+    //         if (acc._charLimitMap) {
+    //             delete acc._charLimitMap;
+    //         }
+
+    //         //CLEAR CONTACT LEVEL ERRORS
+    //         if (acc.Contacts && acc.Contacts.length > 0) {
+    //             acc.Contacts.forEach(function (con) {
+    //                 if (con._charLimitMap) {
+    //                     delete con._charLimitMap;
+    //                 }
+    //             });
+    //         }
+
+    //     } else {
+
+    //         acc.Industry__c = true;
+    //         acc.Academia__c = false;
+    //     }
+
+    //     // Safe digest
+    //     if (!$scope.$$phase) {
+    //         $scope.$apply();
+    //     }
+    // };
+
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     // $scope.getPatnerDetails = function () {
     //     debugger;
     //     $scope.consortiaDetails = [];
@@ -559,6 +658,10 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
     //         escape: true
     //     })
     // }
+<<<<<<< HEAD
+=======
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.addAccount = function () {
         debugger;
         if ($scope.allCoordinatorDetails.length > 5) {
@@ -1011,6 +1114,11 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
     //             debugger
     //             $scope.arrySaveStatus[index].status=false;
     //           }
+<<<<<<< HEAD
+=======
+
+    /*
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.setSaveStatus = function (country) {
         debugger
         if (country == "India") {
@@ -1019,6 +1127,56 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
             $scope.stateList = $scope.germanStates;
         }
     }
+<<<<<<< HEAD
+=======
+    */
+
+    $scope.setSaveStatus = function (account) {
+        debugger;
+
+        if (!account) return;
+
+        // ---------------- STATE LIST ----------------
+        if (account.BillingCountry === "India") {
+            $scope.stateList = $scope.indianStates;
+        } else if (account.BillingCountry === "Germany") {
+            $scope.stateList = $scope.germanStates;
+        }
+
+        // ---------------- POSTAL CODE RE-VALIDATION ----------------
+        if (account.BillingPostalCode) {
+
+            var postalLength = account.BillingPostalCode.length;
+
+            // INDIA → must be exactly 6 digits
+            if (account.BillingCountry === 'India' && postalLength < 6) {
+                account._charLimitMap.BillingPostalCode = true;
+                console.log('❌ India postal code must be 6 digits');
+                return;
+            }
+
+            // Re-run validation for new country
+            $scope.checkCharLimit(account, 'BillingPostalCode', 6);
+
+            // OPTIONAL: If postal is now invalid, clear error
+            if (
+                account._charLimitMap &&
+                account._charLimitMap.BillingPostalCode
+            ) {
+                console.log('❌ Postal code invalid after country change');
+            } else {
+                console.log('✅ Postal code valid after country change');
+            }
+        } else {
+            // No postal code → clear any stale error
+            if (account._charLimitMap) {
+                account._charLimitMap.BillingPostalCode = false;
+            }
+        }
+    };
+
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     var inputQuantity = [];
     $(function () {
         $(".zipcode-number").on("keyup", function (e) {
@@ -1161,6 +1319,14 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
 
         for (i = 0; i < $scope.allPartners.length; i++) {
 
+<<<<<<< HEAD
+=======
+            if ($scope.allPartners[i].Website.length > 255) {
+                swal("Info !", "Website cannot exceed 255 characters.");
+                return;
+            }
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             // $scope.allPartners[i].Contacts[0].Proposals__c = $rootScope.projectId;
             if ($scope.allPartners[i].Id == undefined || $scope.allPartners.Id == "") {
                 $scope.allPartners[i].Contacts[0].AccountId = $scope.allPartners[i].Name;
@@ -1204,6 +1370,32 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
                     swal("info", "Please Enter Postal/Zip Code for Coordinator.");
                     return;
                 }
+<<<<<<< HEAD
+=======
+
+                // ------------- POSTAL CODE VALIDATION ------------------ //
+                var country = $scope.allPartners[i].BillingCountry;
+                var postalCode = $scope.allPartners[i].BillingPostalCode;
+
+                // Allow digits only for validation
+                postalCode = postalCode.replace(/[^0-9]/g, '');
+
+                if (country === 'India' && postalCode.length !== 6) {
+                    swal(
+                        "Info!",
+                        "Postal Code for India must be exactly 6 digits."
+                    );
+                    return;
+                }
+
+                if (country === 'Germany' && postalCode.length !== 5) {
+                    swal(
+                        "Info!",
+                        "Postal Code for Germany must be exactly 5 digits."
+                    );
+                    return;
+                }
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             }
 
             if ($scope.allPartners[i].Contacts != undefined) {
@@ -1234,6 +1426,33 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
                         return;
                     }
 
+<<<<<<< HEAD
+=======
+                    // ===================== EXTRA VALIDATIONS START ===================== //
+                    // if ($scope.allPartners[i].Industry__c === true) {
+                    if ($scope.allPartners[i].Contacts[j].FirstName.length > 40) {
+                        swal("Info !", "Project Partner First Name cannot exceed 40 characters.");
+                        return;
+                    }
+
+                    if ($scope.allPartners[i].Contacts[j].LastName.length > 80) {
+                        swal("Info !", "Project Partner Last Name cannot exceed 80 characters.");
+                        return;
+                    }
+
+                    if ($scope.allPartners[i].Contacts[j].Designation__c.length > 80) {
+                        swal("Info !", "Designation cannot exceed 80 characters.");
+                        return;
+                    }
+
+                    if ($scope.allPartners[i].Contacts[j].Department.length > 80) {
+                        swal("Info !", "Department cannot exceed 80 characters.");
+                        return;
+                    }
+                    // }
+                    // ===================== EXTRA VALIDATIONS END ===================== //
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                     if ($scope.allPartners[i].Contacts[j].Email == undefined || $scope.allPartners[i].Contacts[j].Email == "") {
                         swal("info", "Please Enter Email.");
                         // $("#email"+j+"").addClass('border-theme');
@@ -1486,6 +1705,7 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
 
 
     $scope.checkCharLimit = function (obj, fieldName, limit) {
+<<<<<<< HEAD
 
         // SAFETY: if Contacts[0] not ready, stop
         if (!obj) return;
@@ -1507,9 +1727,224 @@ angular.module('cp_app').controller('Consortia_Ctrl', function ($scope, $rootSco
             obj._charLimitMap[fieldName] = true;
         } else {
             obj._charLimitMap[fieldName] = false;
+=======
+        debugger;
+
+        if (!obj) return;
+
+        var targetObj;
+        var value;
+
+        // 🔹 Account field
+        if (obj.hasOwnProperty(fieldName)) {
+            targetObj = obj;
+            value = obj[fieldName];
+
+        }
+        // 🔹 Contact field
+        else if (
+            obj.Contacts &&
+            obj.Contacts.length > 0 &&
+            obj.Contacts[0].hasOwnProperty(fieldName)
+        ) {
+            targetObj = obj.Contacts[0];
+            value = obj.Contacts[0][fieldName];
+
+        } else {
+            return;
+        }
+
+        // Init error map
+        targetObj._charLimitMap = targetObj._charLimitMap || {};
+
+        if (!value) {
+            targetObj._charLimitMap[fieldName] = false;
+            return;
+        }
+
+        /* =====================================================
+           SPECIAL CASE: POSTAL / ZIP CODE
+           ===================================================== */
+        if (fieldName === 'BillingPostalCode') {
+
+            var country = obj.BillingCountry;
+            var cleanedValue = value.replace(/[^0-9]/g, '');
+
+            var maxLength;
+            var regex;
+
+            if (country === 'India') {
+                maxLength = 6;
+                regex = /^[0-9]{6}$/;
+            }
+            else if (country === 'Germany') {
+                maxLength = 5;
+                regex = /^[0-9]{5}$/;
+            }
+            else {
+                maxLength = limit; // fallback
+            }
+
+            // Length check
+            if (cleanedValue.length > maxLength) {
+                targetObj._charLimitMap[fieldName] = true;
+                console.log('❌ Postal code length exceeded for', country);
+                return;
+            }
+
+            // Pattern check (only when full length entered)
+            if (cleanedValue.length === maxLength) {
+                if (regex && !regex.test(cleanedValue)) {
+                    targetObj._charLimitMap[fieldName] = true;
+                    console.log('❌ Invalid Postal Code for', country);
+                    return;
+                }
+            }
+
+            targetObj._charLimitMap[fieldName] = false;
+            console.log('✅ Valid Postal Code for', country);
+            return;
+        }
+
+        /* =====================================================
+            DEFAULT CHAR LIMIT LOGIC (Website, Department, etc.)
+           ===================================================== */
+
+        if (value.length > limit) {
+            targetObj._charLimitMap[fieldName] = true;
+        } else {
+            targetObj._charLimitMap[fieldName] = false;
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
         }
     };
 
 
+<<<<<<< HEAD
+=======
+    /*
+    $scope.checkCharLimit = function (obj, fieldName, limit) {
+
+        if (!obj) return;
+
+        // CLEAR ERROR WHEN ACADEMIA IS SELECTED
+        // if (!obj.Industry__c) {
+        //     // Clear Account-level errors
+        //     if (obj._charLimitMap) {
+        //         obj._charLimitMap[fieldName] = false;
+        //     }
+
+        //     // Clear Contact-level errors
+        //     if (obj.Contacts && obj.Contacts.length > 0) {
+        //         if (obj.Contacts[0]._charLimitMap) {
+        //             obj.Contacts[0]._charLimitMap[fieldName] = false;
+        //         }
+        //     }
+        //     return;
+        // }
+
+        var targetObj;
+        var value;
+        var setter;
+
+        // 🔹 Account field
+        if (obj.hasOwnProperty(fieldName)) {
+            targetObj = obj;
+            value = obj[fieldName];
+            setter = function (newValue) {
+                obj[fieldName] = newValue;
+            };
+
+            // 🔹 Contact field
+        } else if (
+            obj.Contacts &&
+            obj.Contacts.length > 0 &&
+            obj.Contacts[0].hasOwnProperty(fieldName)
+        ) {
+            targetObj = obj.Contacts[0];
+            value = obj.Contacts[0][fieldName];
+            setter = function (newValue) {
+                obj.Contacts[0][fieldName] = newValue;
+            };
+
+        } else {
+            return;
+        }
+
+        // Init map
+        if (!targetObj._charLimitMap) {
+            targetObj._charLimitMap = {};
+        }
+
+        if (!value) {
+            targetObj._charLimitMap[fieldName] = false;
+            return;
+        }
+
+        if (value.length > limit) {
+            //setter(value.substring(0, limit));
+            targetObj._charLimitMap[fieldName] = true;
+        } else {
+            targetObj._charLimitMap[fieldName] = false;
+        }
+    };
+    */
+    /*
+     $scope.getPostalMaxLength = function (country) {
+ 
+         if (country === 'India') {
+             return 6;
+         }
+         else if (country === 'Germany') {
+             return 5;
+         }
+ 
+         // Default for other countries
+         return 10;
+     };
+     */
+    /*
+     $scope.checkPostalCodeValidation = function (account) {
+         debugger;
+         console.log('----- XECUTING checkPostalCodeValidation ---------');
+ 
+         if (!account || !account.BillingPostalCode) {
+             return;
+         }
+ 
+ 
+ 
+         var country = account.BillingCountry;
+         var postalCode = account.BillingPostalCode;
+ 
+         account.BillingPostalCode = null;
+ 
+         // Allow digits only (local variable)
+         var cleanedPostalCode = postalCode.replace(/[^0-9]/g, '');
+ 
+         // Max 6 digits
+         if (cleanedPostalCode.length > 6) {
+             cleanedPostalCode = cleanedPostalCode.substring(0, 6);
+         }
+ 
+         // ---------------- VALIDATION ----------------
+ 
+         if (country === 'India') {
+             if (/^[0-9]{6}$/.test(cleanedPostalCode)) {
+                 console.log('✅ Valid India Postal Code:', cleanedPostalCode);
+             } else {
+                 console.log('❌ Invalid India Postal Code:', cleanedPostalCode);
+             }
+         }
+         else if (country === 'Germany') {
+             if (/^[0-9]{5}$/.test(cleanedPostalCode)) {
+                 console.log('✅ Valid Germany Postal Code:', cleanedPostalCode);
+             } else {
+                 console.log('❌ Invalid Germany Postal Code:', cleanedPostalCode);
+             }
+         }
+     };
+     */
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
 
 });

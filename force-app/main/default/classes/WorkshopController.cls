@@ -12,7 +12,11 @@ public without sharing class WorkshopController {
     public string specialization  {get;set;}
     
     public string presentingWorkshop  {get;set;}
+<<<<<<< HEAD
     public string currencyType2  {get;set;}
+=======
+    public string currencyType2  {get;set;} 
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     public string stage  {get;set;}
     public String ApplicantPortalSiteURL {get;set;}
     public string secondstage  {get;set;}
@@ -138,6 +142,7 @@ public without sharing class WorkshopController {
         }
         return  randomNew;
     }
+<<<<<<< HEAD
 
     // ======================================================================== //
     public class ProposalData{
@@ -167,6 +172,9 @@ public without sharing class WorkshopController {
    
     }
     // ======================================================================== //
+=======
+    
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     
     @InvocableMethod(label='Update password' description='Updating null password for Contacts.' category='Contact')
     public static void updatePassword(List<string> ids) {
@@ -842,6 +850,7 @@ return Proposal_Controller.insertParticipants(allParticipantDetails);
     }
     
     // NEW CODE - RETURNING CUSTOM TYPE
+<<<<<<< HEAD
     // @RemoteAction
     // public static Proposal_Controller.ProposalWithContactsDTO getConsentCheckbox(String proposalId){
     //     return Proposal_Controller.getConsentCheckbox(proposalId);
@@ -853,6 +862,19 @@ return Proposal_Controller.insertParticipants(allParticipantDetails);
         return Proposal_Controller.getConsentCheckbox(proposalId);
     }
     
+=======
+    @RemoteAction
+    public static Proposal_Controller.ProposalWithContactsDTO getConsentCheckbox(String proposalId){
+        return Proposal_Controller.getConsentCheckbox(proposalId);
+    }
+    
+    // OLD CODE - Re-using same method (RETURNING Application_Proposal__c)
+    // @RemoteAction
+    // public static Application_Proposal__c getConsentCheckbox(string proposalId){
+    //     return Proposal_Controller.getConsentCheckbox(proposalId);
+    // }
+    
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     
     @RemoteAction
     public static string saveAsDraftWorkshop(Application_Proposal__c proposalList, String projectId, Integer year, Integer month, Integer day){

@@ -50,14 +50,22 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
     $scope.config = {};
     debugger;
     $scope.isLoading = false;
+<<<<<<< HEAD
 
     // Helper function to check if current route is the dashboard route
     // Only dashboard routes should load getContactName() and getApplicantData()
     var isDashboardRoute = function () {
+=======
+    
+    // Helper function to check if current route is the dashboard route
+    // Only dashboard routes should load getContactName() and getApplicantData()
+    var isDashboardRoute = function() {
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
         var path = $location.path();
         // Dashboard routes: empty path, root path, or /Home
         return path === '' || path === '/' || path === '/Home';
     };
+<<<<<<< HEAD
 
     // Helper function to check if current route should skip dashboard functions
     // Returns true if NOT on dashboard route (i.e., on any child/routed page)
@@ -68,6 +76,18 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
     // Initialize isRoutedView immediately based on current path
     $rootScope.isRoutedView = $location.path() !== '' && $location.path() !== '/';
 
+=======
+    
+    // Helper function to check if current route should skip dashboard functions
+    // Returns true if NOT on dashboard route (i.e., on any child/routed page)
+    var shouldSkipDashboardFunctions = function() {
+        return !isDashboardRoute();
+    };
+    console.log('shiva----',$rootScope.proposalStage)
+    // Initialize isRoutedView immediately based on current path
+    $rootScope.isRoutedView = $location.path() !== '' && $location.path() !== '/';
+    
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.$on('$locationChangeSuccess', function () {
         $scope.$evalAsync(function () {
             $rootScope.isRoutedView = $location.path() !== '' && $location.path() !== '/';
@@ -225,10 +245,17 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
                 });
             return obj;
         });
+<<<<<<< HEAD
 
     // Function to set secondStage from localStorage proposalId on page load/refresh
     // This ensures secondStage is set even when redirectToForm doesn't run (e.g., on page refresh)
     $scope.initializeSecondStageFromStorage = function () {
+=======
+    
+    // Function to set secondStage from localStorage proposalId on page load/refresh
+    // This ensures secondStage is set even when redirectToForm doesn't run (e.g., on page refresh)
+    $scope.initializeSecondStageFromStorage = function() {
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
         var proposalIdFromStorage = localStorage.getItem('proposalId');
         if (proposalIdFromStorage && $scope.proposalWrapperList && $scope.proposalWrapperList.length > 0) {
             const proposalData = $scope.proposalWrapperList.find(item => item.Id == proposalIdFromStorage);
@@ -237,7 +264,11 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
                 if (!$rootScope.proposalId) {
                     $rootScope.proposalId = proposalData.Id;
                 }
+<<<<<<< HEAD
 
+=======
+                
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                 // Determine if it's second stage
                 if (proposalData.stage == "1st Stage") {
                     $rootScope.secondStage = false;
@@ -246,11 +277,19 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
                 } else {
                     $rootScope.secondStage = false;
                 }
+<<<<<<< HEAD
 
                 if (proposalData.stage == '' || proposalData.stage == undefined) {
                     $rootScope.secondStage = false;
                 }
 
+=======
+                
+                if (proposalData.stage == '' || proposalData.stage == undefined) {
+                    $rootScope.secondStage = false;
+                }
+                
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                 // Set proposalStage as well
                 if (proposalData.proposalStage != "Draft" || (proposalData.proposalStage == "Draft" && partnerSubmission == "true")) {
                     $rootScope.proposalStage = true;
@@ -266,12 +305,20 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
                         CKEDITOR.config.readOnly = false;
                     }
                 }
+<<<<<<< HEAD
 
+=======
+                
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                 console.log('Initialized secondStage from localStorage:', $rootScope.secondStage, 'for proposal:', proposalIdFromStorage);
             }
         }
     };
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     // Call this function on controller initialization to set secondStage on page load/refresh
     $scope.initializeSecondStageFromStorage();
 
@@ -433,11 +480,19 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
         // Always load contact name for global header (visible on all pages)
         // No need to skip - contactName should be available everywhere
         debugger;
+<<<<<<< HEAD
         if (localStorage.getItem('applicantName')) {
             $rootScope.contactName = localStorage.getItem('applicantName');
         }
         console.log($rootScope.proposalStage + 'proposalStage');
         // Skip if on a routed view that should not load dashboard functions
+=======
+        if(localStorage.getItem('applicantName')){
+            $rootScope.contactName = localStorage.getItem('applicantName');
+        }
+        console.log($rootScope.proposalStage + 'proposalStage');
+          // Skip if on a routed view that should not load dashboard functions
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
         if (shouldSkipDashboardFunctions()) {
             return;
         }
@@ -673,22 +728,36 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
         debugger;
         var redirectPage = val.redirectUrl;
         var isSecondStage = false;
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
         if (val.category == 'applied' && (val.proposalId != undefined && val.proposalId != '')) {
             localStorage.setItem('proposalId', val.proposalId);
             localStorage.setItem('yearlyCallId', val.yearlyCallId);
             localStorage.setItem('apaId', val.apaId);
             const proposalData = $scope.proposalWrapperList.find(item => item.Id == val.proposalId);
+<<<<<<< HEAD
 
+=======
+            
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             if (!proposalData) {
                 console.error('Proposal data not found for ID:', val.proposalId);
                 $rootScope.campaignId = val.campaignId;
                 $location.path('/' + redirectPage);
                 return;
             }
+<<<<<<< HEAD
 
             $rootScope.proposalId = proposalData.Id;
 
+=======
+            
+            $rootScope.proposalId = proposalData.Id;
+            
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             // Determine if it's second stage
             if (proposalData.stage == "1st Stage") {
                 $rootScope.secondStage = false;
@@ -700,12 +769,20 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
                 $rootScope.secondStage = false;
                 isSecondStage = false;
             }
+<<<<<<< HEAD
 
+=======
+            
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             if (proposalData.stage == '' || proposalData.stage == undefined) {
                 $rootScope.secondStage = false;
                 isSecondStage = false;
             }
+<<<<<<< HEAD
 
+=======
+            
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             // When in 2nd Stage, prevent redirecting to declaration pages
             // Declaration pages should only be reached through the normal application flow
             if (isSecondStage) {
@@ -724,7 +801,11 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
                     }
                 }
             }
+<<<<<<< HEAD
 
+=======
+            
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             if (proposalData.proposalStage != "Draft" || (proposalData.proposalStage == "Draft" && partnerSubmission == "true")) {
                 // if(proposalStage != "Draft"){
                 $rootScope.proposalStage = true;
@@ -749,9 +830,15 @@ app.controller('cp_dashboard_ctrl', function ($scope, $rootScope, $timeout, $win
     $scope.showSection = function (menu) {
         $scope.selectedMenu = menu;
     };
+<<<<<<< HEAD
 
     // Navigate to home/dashboard - removes hash but keeps query params
     $scope.navigateToHome = function () {
+=======
+    
+    // Navigate to home/dashboard - removes hash but keeps query params
+    $scope.navigateToHome = function() {
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
         var baseUrl = window.location.origin + window.location.pathname;
         if (window.location.search) {
             baseUrl += window.location.search;

@@ -16,12 +16,61 @@ angular.module('cp_app').controller('ReviewAndSubmitIF_Ctrl', function ($scope, 
         fileSize = 0,
         doneUploading = false;
     debugger
+<<<<<<< HEAD
     $scope.redirectPageURL = function (URL) {
         var link = document.createElement("a");
         link.id = 'someLink'; //give it an ID!
         link.href = '#/' + URL + '';
         link.click();
     }
+=======
+    // $scope.redirectPageURL = function (URL) {
+    //     var link = document.createElement("a");
+    //     link.id = 'someLink'; //give it an ID!
+    //     link.href = '#/' + URL + '';
+    //     link.click();
+    // }
+    $scope.redirectPageURL = function(pageName) {
+    debugger;
+    var link = document.createElement("a");
+
+    let baseUrl = link.baseURI;
+    // Remove hash part ( #/something )
+    if (baseUrl.includes('#/')) {
+        baseUrl = baseUrl.split('#/')[0];
+    }
+    if (pageName === 'Home') {
+        // Get id and campaign from current URL dynamically
+        let urlParams = new URLSearchParams(window.location.search);
+        let id = urlParams.get("id") || "";
+        let campaign ='Industrial Fellowships';
+        // Build final HOME URL format dynamically
+        let finalUrl = baseUrl;
+        if (campaign) {
+         //   finalUrl += "&campaign=" + campaign;
+        }
+       // finalUrl += "#/Home";
+        finalUrl;
+        // link.href = finalUrl;
+        // link.click();
+        
+         // 1️⃣ Redirect to Home
+        window.location.replace(finalUrl);
+
+        // 2️⃣ Refresh AFTER redirect
+        setTimeout(function () {
+            window.location.reload();
+        }, 100);
+ 
+    } else {
+        // For other pages → keep same base + hash routing
+        link.href = baseUrl + "#/" + pageName;
+        link.click();
+    }
+};
+
+    
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     
      // Fetching the proposalId from Local Storage
     if (localStorage.getItem('proposalId')) {
@@ -200,6 +249,7 @@ angular.module('cp_app').controller('ReviewAndSubmitIF_Ctrl', function ($scope, 
                         dangerMode: false,
                     }).then((willDelete) => {
                         if (willDelete) {
+<<<<<<< HEAD
                             // $scope.redirectPageURL('Home');
                             $scope.redirectPageURL = function (URL) {
                                 var link = document.createElement("a");
@@ -207,6 +257,16 @@ angular.module('cp_app').controller('ReviewAndSubmitIF_Ctrl', function ($scope, 
                                 link.href = '#/' + URL + '';
                                 link.click();
                             }
+=======
+                            $scope.redirectPageURL('Home');                            
+                            // $scope.redirectPageURL = function (URL) {
+                            //     var link = document.createElement("a");
+                            //     link.id = 'someLink'; //give it an ID!
+                            //     link.href = '#/' + URL + '';
+                            //     link.click();
+                                
+                            // }
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                         } else {
                             return;
                         }
@@ -223,6 +283,7 @@ angular.module('cp_app').controller('ReviewAndSubmitIF_Ctrl', function ($scope, 
                         dangerMode: false,
                     }).then((willDelete) => {
                         if (willDelete) {
+<<<<<<< HEAD
                             // $scope.redirectPageURL('Home');
                             $scope.redirectPageURL = function (URL) {
                                 var link = document.createElement("a");
@@ -230,6 +291,15 @@ angular.module('cp_app').controller('ReviewAndSubmitIF_Ctrl', function ($scope, 
                                 link.href = '#/' + URL + '';
                                 link.click();
                             }
+=======
+                             $scope.redirectPageURL('Home');                          
+                            // $scope.redirectPageURL = function (URL) {
+                            //     var link = document.createElement("a");
+                            //     link.id = 'someLink'; //give it an ID!
+                            //     link.href = '#/' + URL + '';
+                            //     link.click();
+                            // }
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                         } else {
                             return;
                         }
@@ -242,6 +312,11 @@ angular.module('cp_app').controller('ReviewAndSubmitIF_Ctrl', function ($scope, 
             }
         });
     }
+<<<<<<< HEAD
+=======
+
+     
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.uploadFile = function (type, userDocId, fileId, fileSizeFun) {
         debugger;
         maxFileSize = fileSizeFun;

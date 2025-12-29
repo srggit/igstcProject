@@ -7,12 +7,15 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
         console.log('Loaded proposalId from localStorage:', $rootScope.proposalId);
     }
 
+<<<<<<< HEAD
     // Fetching the APA Id from Local Storage
     if (localStorage.getItem('apaId')) {
         $rootScope.apaId = localStorage.getItem('apaId');
         console.log('Loaded apaId from localStorage:', $rootScope.apaId);
     }
 
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.config = {};
     $scope.config.toolbarGroups = [
         { name: 'basicstyles', groups: ['basicstyles', 'cleanup'] },
@@ -35,8 +38,13 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
     $scope.siteURL = siteURL;
     $scope.proposalDetails = {};
     $scope.disable = false;
+<<<<<<< HEAD
     // $scope.uploadDisable = proposalStage == "Draft" && isCoordinator == "true" ? false : true;  //need to check 
     //$scope.uploadDisable = proposalStage == "Draft" && isCoordinator == "true" ? true : false;  //need to check 
+=======
+    $scope.uploadDisable = proposalStage == "Draft" && isCoordinator == "true" ? false : true;  //need to check 
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
 
     $scope.uploadProgress = 0;
     $scope.showProgressBar = false;
@@ -50,6 +58,7 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
     // }
     $rootScope.secondStage;
     $scope.secondStage;
+<<<<<<< HEAD
 
     console.log('second stage=>' + $rootScope.secondStage);
     console.log(' scope second stage=>' + $scope.secondStage);
@@ -88,6 +97,10 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
         });
     console.log('$scope.proposalWrapperList : ', $scope.proposalWrapperList);
 
+=======
+    console.log('second stage=>' + $rootScope.secondStage);
+    console.log(' scope second stage=>' + $scope.secondStage);
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.objRtf = [{ charCount: 0, maxCharLimit: 0, errorStatus: false }];
     $scope.objRtf.push({ charCount: 0, maxCharLimit: 0, errorStatus: false });
     $scope.objRtf.push({ charCount: 0, maxCharLimit: 0, errorStatus: false });
@@ -143,6 +156,7 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
         )
     }
     $scope.getProjectdetils();
+<<<<<<< HEAD
 
 
     // ------------------------------------------------------------------------------ //
@@ -327,6 +341,8 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
 
 
     /*
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.getDocsDet = function () {
         debugger;
         $scope.selectedFile = '';
@@ -341,7 +357,11 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
                 var uploadCount = 0;
                 for (var i = 0; i < $scope.allDocs.length; i++) {
                     debugger;
+<<<<<<< HEAD
                     if ($scope.allDocs[i].userDocument.Name == 'Project Details' ) {
+=======
+                    if ($scope.allDocs[i].userDocument.Name == 'Project Details') {
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                         $scope.doc = $scope.allDocs[i];
                         if ($scope.doc.userDocument.Attachments && $scope.doc.userDocument.Attachments[0]) {
                             let fileId = $scope.doc.userDocument.Attachments[0].Id;
@@ -362,12 +382,15 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
 
     }
     $scope.getDocsDet();
+<<<<<<< HEAD
     */
 
 
 
 
 
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     $scope.filePreviewHandler = function (fileContent) {
         debugger;
         $scope.selectedFile = fileContent;
@@ -388,10 +411,14 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
     }
     $scope.uploadFile = function (type, userDocId, fileId) {
         debugger;
+<<<<<<< HEAD
 
         // Commented By Saurabh
         /*
         if ($scope.doc && $scope.doc.userDocument && $scope.doc.userDocument.Status__c && $scope.doc.userDocument.Status__c == 'Uploaded' ) {
+=======
+        if ($scope.doc && $scope.doc.userDocument && $scope.doc.userDocument.Status__c && $scope.doc.userDocument.Status__c == 'Uploaded') {
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             // console.log('File already uploaded !!');
             swal({
                 title: "Error",
@@ -401,7 +428,10 @@ angular.module('cp_app').controller('projectCtrl', function ($scope, $sce, $root
             });
             return;
         }
+<<<<<<< HEAD
         */
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
 
         $scope.uploadProgress = 0;
         $scope.showProgressBar = true;

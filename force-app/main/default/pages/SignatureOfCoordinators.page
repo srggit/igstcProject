@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 <apex:page sidebar="false" showHeader="false" standardStylesheets="false" controller="IndustrialFellowshipController">
+=======
+<!-- <apex:page sidebar="false" showHeader="false" standardStylesheets="false" controller="IndustrialFellowshipController"> -->
+<apex:page sidebar="false" showHeader="false" standardStylesheets="false" controller="WorkshopController">
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     <html>
     <div ng-controller="sign_Ctrl">
 
@@ -242,7 +247,11 @@
 
                                 <div class="col-md-6">
                                     <div style="margin-right: -100px;">
+<<<<<<< HEAD
                                         <label class="font-if">{{checkbox.Contacts__r[1].Name}}
+=======
+                                        <label class="font-if">{{checkbox.Contacts__r[1].Name}} Signature
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             <span class="text-danger ms-2">*</span>
                                         </label>
                                         <!--<label class="font-if">{{checkbox.Contacts[1].Name}} Signature

@@ -399,19 +399,43 @@
                                             -->
                                             <div class="col-md-3">
                                                 <label class="font-if">
+<<<<<<< HEAD
                                                     Project Partner (First Name) -- (Max. char 40)
+=======
+                                                    Project Partner (First Name) (Max. char 40 part)
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                     <span class="ms-2 text-danger">*</span>
                                                 </label>
 
                                                 <input type="text" id="head{{$index}}"
                                                     ng-model="account.Contacts[0].FirstName" class="form-control"
                                                     ng-disabled="proposalStage" ng-focus="removeClass('head',$index)"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'FirstName', 40)" />
 
                                                 <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap &&
                account.Contacts[0]._charLimitMap.FirstName">
                                                     Maximum 40 characters allowed
                                                 </small>
+=======
+                                                    ng-change="checkCharLimit(account, 'FirstName', 40)" />
+
+                                                <!-- <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap &&
+                                                        account.Contacts[0]._charLimitMap.FirstName">
+                                                    Maximum 40 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.FirstName">
+                                                    Maximum 40 characters allowed
+                                                </small>
+
+                                                <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 40 characters allowed
+                                                </small>
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             </div>
 
                                             <div class="col-md-3">
@@ -424,12 +448,31 @@
                                                     ng-disabled="proposalStage || disableProjectPartnerDetailsOnConsortiaPage" /> -->
                                                 <input type="text" ng-model="account.Contacts[0].LastName"
                                                     class="form-control" ng-disabled="proposalStage"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'LastName', 80)"
                                                     ng-focus="removeClass('head',$index)" />
 
                                                 <small class="text-danger"
                                                     ng-if="account.Contacts[0]._charLimitMap.LastName">
                                                     Maximum 80 characters allowed
+=======
+                                                    ng-change="checkCharLimit(account, 'LastName', 80)"
+                                                    ng-focus="removeClass('head',$index)" />
+
+                                                <!-- <small class="text-danger"
+                                                    ng-if="account.Contacts[0]._charLimitMap.LastName">
+                                                    Maximum 80 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.LastName">
+                                                    Maximum 80 characters allowed
+                                                </small>
+
+                                                <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 80 characters allowed
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                 </small>
 
 
@@ -446,11 +489,29 @@
                                                 <input type="text" ng-model="account.Contacts[0].Designation__c"
                                                     class="form-control" ng-disabled="proposalStage"
                                                     ng-focus="removeClass('dept',$index)"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'Designation__c', 80)" />
 
                                                 <small class="text-danger"
                                                     ng-if="account.Contacts[0]._charLimitMap.Designation__c">
                                                     Maximum 80 characters allowed
+=======
+                                                    ng-change="checkCharLimit(account, 'Designation__c', 80)" />
+
+                                                <!-- <small class="text-danger"
+                                                    ng-if="account.Contacts[0]._charLimitMap.Designation__c">
+                                                    Maximum 80 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.Designation__c">
+                                                    Maximum 80 characters allowed
+                                                </small>
+
+                                                <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 80 characters allowed
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                 </small>
                                             </div>
 
@@ -492,7 +553,11 @@
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
+<<<<<<< HEAD
                                                 <label class="font-if">Institution/Organization Name (Max. char 80)<span
+=======
+                                                <label class="font-if">Institution/Organization Name<span
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                         class="ms-2 text-danger">*</span></label>
                                                 <!-- <input type="text" ng-focus="removeClass('inst',$index)" id="inst{{$index}}" ng-model="account.Name" class="form-control" ng-disabled="proposalStage" /> -->
                                                 <input type="text" ng-focus="removeClass('inst',$index)"
@@ -500,13 +565,32 @@
                                                     ng-disabled="proposalStage || disableProjectPartnerDetailsOnConsortiaPage" />
                                             </div>
                                             <div class="col-md-4">
+<<<<<<< HEAD
                                                 <label class="font-if">Department/Division (Max. chars 255)<span
+=======
+                                                <label class="font-if">Department/Division (Max. chars 80)<span
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                         class="ms-2 text-danger">*</span></label>
                                                 <!-- <input type="text" ng-focus="removeClass('dept',$index)" id="dept{{$index}}" ng-model="account.Contacts[0].Department" class="form-control" ng-disabled="proposalStage" /> -->
                                                 <input type="text" ng-focus="removeClass('dept',$index)"
                                                     id="dept{{$index}}" ng-model="account.Contacts[0].Department"
                                                     class="form-control"
+<<<<<<< HEAD
                                                     ng-disabled="proposalStage || disableProjectPartnerDetailsOnConsortiaPage" />
+=======
+                                                    ng-disabled="proposalStage || disableProjectPartnerDetailsOnConsortiaPage"
+                                                    ng-change="checkCharLimit(account, 'Department', 80)" />
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.Department">
+                                                    Maximum 80 characters allowed
+                                                </small>
+
+                                                <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 80 characters allowed
+                                                </small>
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             </div>
 
                                         </div>
@@ -525,7 +609,12 @@
 
                                             <div class="col-md-3">
                                                 <label class="font-if">
+<<<<<<< HEAD
                                                     HomePage URL <span class="ms-2 text-danger">*</span>
+=======
+                                                    HomePage URL (Max. 255 chars) <span
+                                                        class="ms-2 text-danger">*</span>
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                 </label>
 
                                                 <input type="text" id="home{{$index}}" ng-model="account.Website"
@@ -710,19 +799,44 @@
                                             -->
                                             <div class="col-md-3">
                                                 <label class="font-if">
+<<<<<<< HEAD
                                                     Project Partner (First Name) -- (Max. char 40)
+=======
+                                                    Project Partner (First Name) (Max. char 40 cord)
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                     <span class="ms-2 text-danger">*</span>
                                                 </label>
 
                                                 <input type="text" id="head{{$index}}"
                                                     ng-model="account.Contacts[0].FirstName" class="form-control"
                                                     ng-disabled="proposalStage" ng-focus="removeClass('head',$index)"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'FirstName', 40)" />
 
                                                 <small class="text-danger"
                                                     ng-if="account.Contacts[0]._charLimitMap && account.Contacts[0]._charLimitMap.FirstName">
                                                     Maximum 40 characters allowed
                                                 </small>
+=======
+                                                    ng-change="checkCharLimit(account, 'FirstName', 40)" />
+
+                                                <!-- <small class="text-danger"
+                                                    ng-if="account.Contacts[0]._charLimitMap && account.Contacts[0]._charLimitMap.FirstName">
+                                                    Maximum 40 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.FirstName">
+                                                    Maximum 40 characters allowed
+                                                </small>
+
+                                                <!-- <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 40 characters allowed
+                                                </small> -->
+
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             </div>
 
                                             <div class="col-md-3">
@@ -734,6 +848,7 @@
 
                                                 <input type="text" ng-model="account.Contacts[0].LastName"
                                                     class="form-control" ng-disabled="proposalStage"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'LastName', 80)"
                                                     ng-focus="removeClass('head',$index)" />
 
@@ -742,6 +857,26 @@
                                                     Maximum 80 characters allowed
                                                 </small>
 
+=======
+                                                    ng-change="checkCharLimit(account, 'LastName', 80)"
+                                                    ng-focus="removeClass('head',$index)" />
+
+                                                <!-- <small class="text-danger"
+                                                    ng-if="account.Contacts[0]._charLimitMap.LastName">
+                                                    Maximum 80 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.LastName">
+                                                    Maximum 80 characters allowed
+                                                </small>
+
+                                                <!-- <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 80 characters allowed
+                                                </small> -->
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="font-if">Current Position/Designation (Max. char 80)<span
@@ -752,6 +887,7 @@
 
                                                 <input type="text" ng-model="account.Contacts[0].Designation__c"
                                                     class="form-control" ng-disabled="proposalStage"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'Designation__c', 80)"
                                                     ng-focus="removeClass('dept',$index)" />
 
@@ -760,6 +896,26 @@
                                                     Maximum 80 characters allowed
                                                 </small>
 
+=======
+                                                    ng-change="checkCharLimit(account, 'Designation__c', 80)"
+                                                    ng-focus="removeClass('dept',$index)" />
+
+                                                <!-- <small class="text-danger"
+                                                    ng-if="account.Contacts[0]._charLimitMap.Designation__c">
+                                                    Maximum 80 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.Designation__c">
+                                                    Maximum 80 characters allowed
+                                                </small>
+
+                                                <!-- <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 40 characters allowed
+                                                </small> -->
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             </div>
 
                                         </div>
@@ -811,11 +967,29 @@
                                                 <input type="text" ng-focus="removeClass('dept',$index)"
                                                     id="dept{{$index}}" ng-model="account.Contacts[0].Department"
                                                     class="form-control" ng-disabled="proposalStage"
+<<<<<<< HEAD
                                                     ng-change="checkCharLimit(account.Contacts[0], 'Department', 80)" />
 
                                                 <small class="text-danger"
                                                     ng-if="account.Contacts[0]._charLimitMap && account.Contacts[0]._charLimitMap.Department">
                                                     Maximum 80 characters allowed
+=======
+                                                    ng-change="checkCharLimit(account, 'Department', 80)" />
+
+                                                <!-- <small class="text-danger"
+                                                    ng-if="account.Contacts[0]._charLimitMap && account.Contacts[0]._charLimitMap.Department">
+                                                    Maximum 80 characters allowed
+                                                </small> -->
+
+                                                <small class="text-danger" ng-if="account.Contacts[0]._charLimitMap 
+                                                            && account.Contacts[0]._charLimitMap.Department">
+                                                    Maximum 80 characters allowed
+                                                </small>
+
+                                                <small class="text-danger" ng-if="account._charLimitMap 
+                                                            && account._charLimitMap.Name">
+                                                    Maximum 80 characters allowed
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                                 </small>
                                             </div>
 
@@ -879,6 +1053,10 @@
                                                     ng-disabled="proposalStage" />
                                             </div>
 
+<<<<<<< HEAD
+=======
+                                            <!--
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                             <div class="col-md-3">
                                                 <div ng-show="isCoordinator=='true'">
                                                     <label class="font-if">Country<span
@@ -903,6 +1081,34 @@
                                                     </select>
                                                 </div>
                                             </div>
+<<<<<<< HEAD
+=======
+                                            -->
+                                            <div class="col-md-3">
+                                                <div ng-show="isCoordinator=='true'">
+                                                    <label class="font-if">Country<span
+                                                            class="ms-2 text-danger">*</span></label>
+                                                    <select class="form-control" aria-label="Default select example"
+                                                        ng-change="setSaveStatus(account)"
+                                                        ng-focus="removeClass('country',$index)" id="country{{$index}}"
+                                                        ng-model="account.BillingCountry" required="true"
+                                                        ng-disabled="proposalStage">
+                                                        <option ng-repeat="staff in countrytype">{{staff}}</option>
+                                                    </select>
+                                                </div>
+                                                <div ng-show="isCoordinator=='false'">
+                                                    <label class="font-if">Country<span
+                                                            class="ms-2 text-danger">*</span></label>
+                                                    <select class="form-control" aria-label="Default select example"
+                                                        ng-change="setSaveStatus(account)"
+                                                        ng-focus="removeClass('country',$index)" id="country{{$index}}"
+                                                        ng-model="account.BillingCountry" required="true"
+                                                        ng-disabled="true">
+                                                        <option ng-repeat="staff in countrytype">{{staff}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                         </div>
                                         <div class="row ms-3 mt-5">
                                             <div class="col-md-6">
@@ -932,6 +1138,7 @@
                                                     <option ng-repeat="staff in stateList">{{staff}}</option>
                                                 </select>
                                             </div>
+<<<<<<< HEAD
                                             <div class="col-md-6">
                                                 <label class="font-if">Postal/Zip Code<span
                                                         class="ms-2 text-danger">*</span></label>
@@ -940,6 +1147,37 @@
                                                     ng-model="account.BillingPostalCode" class="form-control"
                                                     ng-disabled="proposalStage" />
                                             </div>
+=======
+                                    <div class="col-md-6">
+    <label class="font-if">Postal/Zip Code<span class="ms-2 text-danger">*</span></label>
+    <input ng-focus="removeClass2('IPcode')" 
+           id="IPcode" 
+           type="text"
+           ng-model="account.BillingPostalCode" 
+           class="form-control"
+           ng-disabled="proposalStage || disableProjectPartnerDetailsOnConsortiaPage"
+           ng-change="checkCharLimit(account, 'BillingPostalCode', 6)" 
+           maxlength="6"
+           />
+           <!-- ng-change="checkPostalCodeValidation(account)" -->
+        
+           <small class="text-danger"
+                ng-if="account._charLimitMap.BillingPostalCode">
+                Invalid Postal / Zip Code
+            </small>
+    <!-- Germany: 5 digits validation error -->
+    <!-- <small class="text-danger" 
+           ng-if="account._charLimitMap && account._charLimitMap.BillingPostalCode && account.BillingCountry === 'Germany'">
+        Germany postal code must be exactly 5 digits
+    </small> -->
+    
+    <!-- India: 6 digits validation error -->
+    <!-- <small class="text-danger" 
+           ng-if="account._charLimitMap && account._charLimitMap.BillingPostalCode && account.BillingCountry === 'India'">
+        India postal code must be exactly 6 digits
+    </small> -->
+</div>
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                                         </div>
                                     </div>
                                 </div>

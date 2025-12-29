@@ -44,8 +44,11 @@ public without sharing class ApplicantPortal_Contoller {
     public string currencyPickList  {get;set;}
     public Boolean partnerSubmission {get;set;}
     public List<proposalWrap> proposalWrapperList {get;set;}
+<<<<<<< HEAD
     public String proposalWrapperListJSON { get; set; }
 
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
 
    public String yearList { get; set; } //Added by Karthik for year dropdown
 
@@ -108,19 +111,29 @@ public without sharing class ApplicantPortal_Contoller {
             if(!applicantDetails[0].Applicant_Proposal_Associations__r.isEmpty()){
                 for(Applicant_Proposal_Association__c apa : applicantDetails[0].Applicant_Proposal_Associations__r) {
                     proposalWrap wrap = new proposalWrap();
+<<<<<<< HEAD
                     wrap.apaId = apa.Id;
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                     wrap.Id = apa.Proposals__r.Id;
                     wrap.proposalStage = apa.Proposals__r.Proposal_Stages__c;
                     secondStage = apa.Proposals__r.Stage__c=='2nd Stage' ?'true':'false';
                     proposalStage= apa.Proposals__r.Proposal_Stages__c;
                     System.debug('************** proposalStage = ' + apa.Proposals__r.Proposal_Stages__c);
+<<<<<<< HEAD
                     wrap.secondStage = (apa.Proposals__r.Stage__c == '2nd Stage');
+=======
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
                     wrap.stage = apa.Proposals__r.Stage__c;
                     proposalWrapperList.add(wrap);
                 }
             }
+<<<<<<< HEAD
             proposalWrapperListJSON = JSON.serialize(proposalWrapperList);
             System.debug('proposalWrapperListJSON : ' + proposalWrapperListJSON);
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             
             if(applicantDetails.size() >0){
                 contactId = applicantDetails[0].Id;
@@ -146,8 +159,11 @@ public without sharing class ApplicantPortal_Contoller {
         public String Id {get; set;}
         public String stage {get; set;}
         public String proposalStage {get; set;}
+<<<<<<< HEAD
         public String apaId {get; set;}
         public Boolean secondStage {get;set;}
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     }
     
     public static String generateRandomString(){
@@ -160,6 +176,7 @@ public without sharing class ApplicantPortal_Contoller {
         return  randomNew;
     }
     
+<<<<<<< HEAD
     public class ProposalData{
         public String proposalStage {get; set;}
         public Boolean isCoordinator {get; set;}
@@ -188,6 +205,8 @@ public without sharing class ApplicantPortal_Contoller {
         // return ap.Proposal_Stages__c;
    
     }
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     
     @InvocableMethod(label='Update password' description='Updating null password for Contacts.' category='Contact')
     public static void updatePassword(List<string> ids) {
@@ -1061,6 +1080,7 @@ public static List<YealyCall__c> getActiveCampaignIf(String yearlyCallId) {
     public static List<Contact> getPairingDetails(string hashcode, String campaignId){
         return Proposal_Controller.getPairingDetails(hashcode,campaignId);
     }
+<<<<<<< HEAD
 
     ///New Method aaded by Karthik 
     @RemoteAction
@@ -1068,6 +1088,8 @@ public static List<YealyCall__c> getActiveCampaignIf(String yearlyCallId) {
         return Proposal_Controller.getPairingDetails(hashcode,campaignId);
     }
     ////////////////////////////
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     
     @RemoteAction
     public static Proposal_Controller.insertPairingWrapper insertPairingDetails(List<Proposal_Controller.wrapperPairing> contactList,String campaignId,String yearlyCall){

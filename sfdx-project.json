@@ -5,7 +5,11 @@
       "default": true
     }
   ],
+<<<<<<< HEAD
   "name": "igstcdev",
+=======
+  "name": "IGSTC Sandbox",
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "65.0"

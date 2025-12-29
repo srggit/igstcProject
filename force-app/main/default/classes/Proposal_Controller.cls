@@ -1,7 +1,10 @@
 public withOut sharing class Proposal_Controller {
     
+<<<<<<< HEAD
     
     
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     /* public string thematicAreaList {get;set;}
 public string duration  {get;set;}
 public String ApplicantPortalSiteURL {get;set;}
@@ -3770,7 +3773,11 @@ for(Expense_Line_Item__c exl : mapofExpenseHeadByLineItems.get(mapKey)){
         }   
     }
     
+<<<<<<< HEAD
     /*
+=======
+    
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     // ------------ WRAPPER CLASS ------------- //
     public class ProposalWithContactsDTO {
         public String Id;
@@ -3789,10 +3796,68 @@ for(Expense_Line_Item__c exl : mapofExpenseHeadByLineItems.get(mapKey)){
     public class AccountDTO {
         public String Country_Type;
     }
+<<<<<<< HEAD
     
     
     // NEW METHOD FOR WORKSHOP
     
+=======
+
+    public static ProposalWithContactsDTO getConsentCheckbox(String proposalId) {
+
+        System.debug('------------- getConsentCheckbox(proposalId) ---------------');
+        System.debug('proposalId : ' + proposalId);
+
+        ProposalWithContactsDTO dto = new ProposalWithContactsDTO();
+
+        try {
+            Application_Proposal__c proposal = [
+                SELECT Id, Name, Privacy_Policy_Accepted__c
+                FROM Application_Proposal__c
+                WHERE Id = :proposalId
+                LIMIT 1
+            ];
+
+            dto.Id = proposal.Id;
+            dto.Name = proposal.Name;
+            dto.Privacy_Policy_Accepted = proposal.Privacy_Policy_Accepted__c;
+
+            List<Contact> contacts = [
+                SELECT Id,
+                    Declaration_Sign_Date__c,
+                    Account.Country_Type__c
+                FROM Contact
+                WHERE Id IN (
+                    SELECT Contact__c
+                    FROM Applicant_Proposal_Association__c
+                    WHERE Proposals__c = :proposalId
+                )
+            ];
+
+            for (Contact c : contacts) {
+                ContactDTO cDto = new ContactDTO();
+                cDto.Id = c.Id;
+                cDto.Declaration_Sign_Date = c.Declaration_Sign_Date__c;
+
+                AccountDTO accDto = new AccountDTO();
+                accDto.Country_Type = c.Account.Country_Type__c;
+
+                cDto.Account = accDto;
+                dto.Contacts.add(cDto);
+            }
+
+            return dto;
+
+        } catch (Exception e) {
+            System.debug('Error in getConsentCheckbox: ' + e.getMessage());
+            return dto;
+        }
+    }
+
+    
+    // NEW METHOD FOR WORKSHOP
+    /*
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     public static ProposalWithContactsDTO getConsentCheckbox(String hashcode) {
         
         System.debug('------------- getConsentCheckbox() ---------------');
@@ -3893,6 +3958,7 @@ for(Expense_Line_Item__c exl : mapofExpenseHeadByLineItems.get(mapKey)){
     
     // OLD CODE - CODE
 
+<<<<<<< HEAD
         public static Application_Proposal__c getConsentCheckbox(string proposalId){
         Application_Proposal__c appDetails = new Application_Proposal__c();
         try{
@@ -3906,6 +3972,21 @@ for(Expense_Line_Item__c exl : mapofExpenseHeadByLineItems.get(mapKey)){
         return appDetails;
         }
         }
+=======
+        // public static Application_Proposal__c getConsentCheckbox(string proposalId){
+        // Application_Proposal__c appDetails = new Application_Proposal__c();
+        // try{
+        // appDetails = [SELECT Id, Name, Privacy_Policy_Accepted__c,
+        // (SELECT Id, Name, Account.Country_Type__c, Declaration_Sign_Date__c 
+        // FROM Contacts__r) 
+        // FROM Application_Proposal__c WHERE Id= :proposalId
+        // ];
+        // return appDetails;
+        // }catch(Exception e){
+        // return appDetails;
+        // }
+        // }
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
 
     
     // NEW METHOD - FOR WORKSHOP
@@ -4020,11 +4101,18 @@ return e.getMessage() + e.getLineNumber();
 } */
     
     // NEW METHOD - FOR WORKSHOP
+<<<<<<< HEAD
     // NEW METHOD - FOR WORKSHOP using hashcode
+=======
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     public static String upsertCheckbox(Application_Proposal__c proposalList, String hashcode, Integer year, Integer month, Integer day){
         try{
             System.debug(' --------------- upsertCheckbox() ------------------- ');
             
+<<<<<<< HEAD
+=======
+            /*
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             Contact userContact = [
                 SELECT Id, Name, Declaration_Sign_Date__c, Login_Hash_Code__c 
                 FROM Contact 
@@ -4047,8 +4135,14 @@ return e.getMessage() + e.getLineNumber();
             if (apa == null || apa.Proposals__c == null) {
                 return 'Error: No proposal found for this contact';
             }
+<<<<<<< HEAD
             
             Id proposalId = apa.Proposals__c;
+=======
+            */
+
+            Id proposalId = proposalList.Id;
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             System.debug('proposalId : ' + proposalId);
             
             List<Contact> contactList = [
@@ -4093,7 +4187,11 @@ return e.getMessage() + e.getLineNumber();
             // upsert proposalToUpdate;
             
             
+<<<<<<< HEAD
             // proposalDetails.Stage__c = '1st Stage';
+=======
+            proposalList.Stage__c = '1st Stage';
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
             proposalList.Proposal_Stages__c = 'Draft';
             proposalList.Submitted__c = true;
             
@@ -4105,6 +4203,95 @@ return e.getMessage() + e.getLineNumber();
             return e.getMessage() + e.getLineNumber();
         }
     } 
+<<<<<<< HEAD
+=======
+
+    // NEW METHOD - FOR WORKSHOP using hashcode
+    // public static String upsertCheckbox(Application_Proposal__c proposalList, String hashcode, Integer year, Integer month, Integer day){
+    //     try{
+    //         System.debug(' --------------- upsertCheckbox() ------------------- ');
+            
+    //         Contact userContact = [
+    //             SELECT Id, Name, Declaration_Sign_Date__c, Login_Hash_Code__c 
+    //             FROM Contact 
+    //             WHERE Login_Hash_Code__c = :hashcode
+    //         ];
+    //         System.debug('userContact : ' + userContact);
+            
+    //         if (userContact == null) {
+    //             return 'Error: Invalid hashcode (contact not found)';
+    //         }
+            
+    //         Applicant_Proposal_Association__c apa = [
+    //             SELECT Id, Contact__c, Proposals__c
+    //             FROM Applicant_Proposal_Association__c
+    //             WHERE Contact__c = :userContact.Id
+    //             LIMIT 1
+    //         ];
+    //         System.debug('apa : ' + apa);
+            
+    //         if (apa == null || apa.Proposals__c == null) {
+    //             return 'Error: No proposal found for this contact';
+    //         }
+            
+    //         Id proposalId = apa.Proposals__c;
+    //         System.debug('proposalId : ' + proposalId);
+            
+    //         List<Contact> contactList = [
+    //             SELECT Id, Name, Declaration_Sign_Date__c
+    //             FROM Contact
+    //             WHERE Id IN (
+    //                 SELECT Contact__c
+    //                 FROM Applicant_Proposal_Association__c
+    //                 WHERE Proposals__c = :proposalId
+    //             )
+    //         ];
+    //         System.debug('contactList Size : ' + contactList.size());
+    //         System.debug('contactList : ' + contactList);
+            
+    //         if(! contactList.isEmpty()){
+    //             for(Contact con : contactList){
+    //                 if(year == 0 && month == 0 && day == 0){
+                        
+    //                 }else{
+    //                     Date newDate = Date.newInstance(year,month,day);
+    //                     con.Declaration_Sign_Date__c = newDate;
+    //                 }
+    //             }
+    //         }
+    //         update contactList;
+    //         System.debug('contactList UPDATED SUCCESSFULLY !!');
+            
+    //         // Best Practice to query the records, else it will update the unpassed fields as null
+            
+    //         // Application_Proposal__c proposalToUpdate = [
+    //         //     SELECT Id 
+    //         //     FROM Application_Proposal__c
+    //         //     WHERE Id = :proposalId
+    //         //     LIMIT 1
+    //         // ];
+    //         // proposalToUpdate.Proposal_Stages__c = 'Draft';
+    //         // proposalToUpdate.Submitted__c = true;
+            
+    //         // // Apply user-updated fields
+    //         // proposalToUpdate.putAll(proposalList);
+            
+    //         // upsert proposalToUpdate;
+            
+            
+    //         proposalDetails.Stage__c = '1st Stage';
+    //         proposalList.Proposal_Stages__c = 'Draft';
+    //         proposalList.Submitted__c = true;
+            
+    //         upsert proposalList;
+    //         System.debug('proposalList UPDATED SUCCESSFULLY !!');
+            
+    //         return 'success';
+    //     }catch(Exception e){
+    //         return e.getMessage() + e.getLineNumber();
+    //     }
+    // } 
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     
     
     // OLD METHOD

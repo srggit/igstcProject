@@ -25,7 +25,13 @@ angular.module('cp_app').controller('coordinators_ctrl', function ($scope, $root
         $rootScope.yearlyCallId = localStorage.getItem('yearlyCallId');
         console.log('Loaded yearlyCallId from localStorage:', $rootScope.yearlyCallId);
     }
+<<<<<<< HEAD
 
+=======
+ $scope.redirectToApplicantPortal = function() {
+    window.location.href = 'https://indo-germansciencetechnologycentre--newdevutil.sandbox.my.salesforce-sites.com/ApplicantDashboard/ApplicantPortal?id=' + $rootScope.candidateId;
+}
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     // $scope.checkEmail = function(email,contId){
     //     debugger;
     //     $scope.emailCheck = false;

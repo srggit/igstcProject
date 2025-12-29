@@ -1,4 +1,10 @@
+<<<<<<< HEAD
 <apex:page sidebar="false" showHeader="false" standardStylesheets="false" controller="ApplicantPortal_Contoller">
+=======
+<!-- <apex:page sidebar="false" showHeader="false" standardStylesheets="false" controller="ApplicantPortal_Contoller"> -->
+<apex:page sidebar="false" showHeader="false" standardStylesheets="false" controller="WorkshopController">
+
+>>>>>>> b89cf1e4067fcc909c8c073cec5ddf7ae6195517
     <html>
         <div ng-controller="basicDetails_ctrl">
             <head>
